@@ -1,50 +1,72 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Cube Ninja",
-  "description": "Swipe to smash colorful 3D cubes before they fall off the screen, trigger slow-mo and chase a new high score in this free browser game.",
-  "about": "Cube Ninja is a slick 3D slicing game: cubes are tossed up from the bottom of the screen and you swipe through them to smash them into a shower of fragments. Every clean hit scores points, and the satisfying bursts make each swing feel great.\n\nAs your count of smashed cubes grows, the game throws new tricks at you. Wireframe cubes trigger a short slow-motion window, pink armored cubes need three hits, and spinning cubes join the mix while cubes arrive faster and faster. In Play Game mode a single missed cube ends the run, while Casual Mode lets you keep going and only costs you points.\n\nIt is a great pick for quick reflex sessions on a phone, tablet or computer, and your best score is saved so you always have a record to beat.",
-  "howToPlay": "Swipe with your finger or drag with the mouse across the cubes to smash them. A quick, decisive slice is worth 10 points; a slow drag only nudges a cube for 5 points. In Play Game mode the run ends as soon as a cube falls off the bottom of the screen. In Casual Mode you never lose, but every missed cube costs 25 points. Smash a wireframe cube to slow time down for a moment. Use the pause button, P or Esc to pause.",
+  "description": "Swipe fast to slice the cubes flying out of the dojo floor, chain combos, slow time with tempo prisms and dodge the ember cubes. Free in your browser.",
+  "about": "Cube Ninja is a reflex slicing game: colourful cubes are tossed up from the dojo floor and your job is to cut them apart mid-flight. Only a fast, decisive swipe slices for 10 points — a slow drag just nudges a cube aside for 2 — so every stroke has to be committed. Cut three or more cubes in a single stroke and the combo bonus starts stacking up.\n\nThe longer you survive, the stranger the cubes get. Hollow tempo prisms slow time to a crawl (keep holding to slow it further), riveted iron cubes need three fast hits and crack a little more each time, rare golden cubes pay 50, and black ember cubes marked with a red X must never be sliced at all: let them fall and you even earn 5 points for dodging. Every ordinary cube also carries its own symbol — dot, triangle, ring, stripes, diamond or cross — so you never have to rely on colour alone.\n\nPlay Classic with three lives, Zen for an endless session where misses only cost points, or Sprint to chase the biggest score in sixty seconds. Waves speed the tosses up every 25 cubes, and your best score for each mode is saved on this device.",
+  "howToPlay": "Pick Classic, Zen or Sprint and press Start slicing. Swipe with your finger, drag the mouse, or hold Space while moving the blade with the arrow keys. Fast swipes slice; slow drags only nudge. In Classic a cube that falls past you (or an ember cube you slice) costs one of your three lives. In Zen a missed cube costs 25 points and an ember costs 50, but the run never ends. In Sprint you have 60 seconds: misses cost 10 points and slicing an ember cube burns 5 seconds. Slice a tempo prism to slow time, hit iron cubes three times, and let ember cubes fall for a small dodge bonus.",
   "controls": [
     {
-      "input": "Swipe / Drag",
+      "input": "Swipe / Drag fast",
       "action": "Slice through cubes"
     },
     {
-      "input": "Tap / Click",
-      "action": "Choose menu options"
+      "input": "Slow drag / Tap",
+      "action": "Nudge a cube aside (+2)"
+    },
+    {
+      "input": "Arrow keys or WASD",
+      "action": "Move the blade"
+    },
+    {
+      "input": "Hold Space while moving",
+      "action": "Cut with the keyboard blade"
     },
     {
       "input": "Pause button / P / Esc",
-      "action": "Pause / resume"
+      "action": "Pause or resume"
+    },
+    {
+      "input": "M",
+      "action": "Mute or unmute"
     }
   ],
   "tips": [
-    "Slice fast: slow drags only nudge a cube, so use quick, decisive swipes.",
-    "Pink armored cubes take three hits, so keep swiping through them until they shatter.",
-    "During slow-mo, keep your finger or mouse button down to slow time even further.",
-    "Watch the edges of the screen, where cubes are easy to miss when several appear at once."
+    "Commit to every stroke: a half-hearted drag only nudges cubes for 2 points and leaves them falling.",
+    "Wait for cubes to bunch up near the top of their arc, then take three or more in one stroke for the combo bonus.",
+    "Iron cubes show their remaining hits as white pips — keep swiping through them until they crack apart.",
+    "During slow-mo, keep your finger or mouse button down to slow time even further and line up a big combo.",
+    "Never chase a cube that is falling next to an ember cube: letting both drop is cheaper than slicing the wrong one."
   ],
   "faq": [
     {
       "question": "Is Cube Ninja free to play?",
-      "answer": "Yes. Cube Ninja is completely free and runs in your browser with no download or sign-up."
+      "answer": "Yes. It is completely free and runs in your browser with no download or sign-up."
     },
     {
-      "question": "Can I play Cube Ninja on a phone or tablet?",
-      "answer": "Yes. Just swipe across the cubes with your finger. The game fills the screen in portrait and landscape and pauses automatically if you switch apps."
+      "question": "What are the three modes?",
+      "answer": "Classic gives you three lives: a missed cube or a sliced ember cube costs one. Zen never ends, but misses cost 25 points and embers cost 50. Sprint is a 60-second score chase where misses cost 10 points and slicing an ember cube burns 5 seconds."
     },
     {
-      "question": "What is the difference between Play Game and Casual Mode?",
-      "answer": "In Play Game a missed cube ends the run and your best score is saved on this device. Casual Mode never ends and only takes away 25 points for each missed cube."
+      "question": "Why did my swipe only nudge a cube?",
+      "answer": "Only fast swipes slice. A slow drag or a tap just pushes the cube aside for 2 points, so use quick, decisive strokes — especially on iron cubes, which need three fast hits."
+    },
+    {
+      "question": "Can I play if I am colour-blind?",
+      "answer": "Yes. Every ordinary cube carries a symbol (dot, triangle, ring, stripes, diamond or cross), tempo prisms are hollow with a clock face, iron cubes are riveted with hit pips, and ember cubes are black with a big red X, so colour is never the only clue."
+    },
+    {
+      "question": "Does it work on phones and tablets?",
+      "answer": "Yes. Swipe with your finger; the arena scales to portrait and landscape screens, the game pauses automatically if you switch apps, and your best score for each mode is saved on the device."
     }
   ],
   "category": "Arcade",
   "tags": [
     "slice",
     "swipe",
-    "3d",
     "reflex",
-    "ninja"
+    "ninja",
+    "combo",
+    "colorblind friendly"
   ],
   "author": "PewPlay",
   "playMode": "SinglePlayer",
@@ -54,5 +76,9 @@
     "screenshots/1.png",
     "screenshots/2.png",
     "screenshots/3.png"
+  ],
+  "draft": false,
+  "exclude": [
+    ".gitattributes"
   ]
 }
