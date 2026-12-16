@@ -6,7 +6,7 @@ Swipe fast to slice the cubes flying out of the dojo floor, chain combos, slow t
 
 ## How to play
 
-Pick Classic, Zen or Sprint and press Start slicing. Swipe with your finger, drag the mouse, or hold Space while moving the blade with the arrow keys. Fast swipes slice; slow drags only nudge. In Classic a cube that falls past you (or an ember cube you slice) costs one of your three lives. In Zen a missed cube costs 25 points and an ember costs 50, but the run never ends. In Sprint you have 60 seconds: misses cost 10 points and slicing an ember cube burns 5 seconds. Slice a tempo prism to slow time, hit iron cubes three times, and let ember cubes fall for a small dodge bonus.
+Pick Classic, Zen or Sprint and press Start slicing. Swipe with your finger, drag the mouse, or hold Space while moving the blade with the arrow keys. Fast swipes slice; slow drags only nudge. In Classic a cube that falls past you (or an ember cube you slice) costs one of your three lives. In Zen a missed cube costs 25 points and an ember costs 50, but the run never ends. In Sprint you have 60 seconds: misses cost 10 points and slicing an ember cube burns 5 seconds. Slice a tempo prism to slow time, hit iron cubes three times, and let ember cubes fall for a small dodge bonus. The dojo fills the screen with no bars: mode panel top-left, big scoreboard top-centre, and the red button top-right toggles fullscreen.
 
 | Input | Action |
 |---|---|
@@ -16,6 +16,7 @@ Pick Classic, Zen or Sprint and press Start slicing. Swipe with your finger, dra
 | Hold Space while moving | Cut with the keyboard blade |
 | Pause button / P / Esc | Pause or resume |
 | M | Mute or unmute |
+| Red button top-right | Fullscreen on/off |
 
 ## Run it locally
 

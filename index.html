@@ -3,55 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#171136">
+  <meta name="theme-color" content="#f3e3c2">
   <title>Cube Ninja</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ui/pewplay-estetica.css">
 </head>
 <body>
   <main id="app">
-    <section id="play" class="hidden" aria-label="Cube Ninja play area">
-      <header id="head">
-        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
-        <div class="stat best-stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
-        <div class="stat"><span class="stat-label" id="stat-mode-label">Lives</span><span id="stat-mode" class="stat-value" aria-label="3 lives left">♥♥♥</span></div>
-        <div class="stat combo-stat"><span class="stat-label">Sliced</span><span id="stat-sliced" class="stat-value">0</span></div>
-        <div id="slow-wrap" aria-hidden="true"><span class="stat-label">Slow-mo</span><div id="slow-track"><div id="slow-bar"></div></div></div>
-        <div class="topbar">
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <button id="btn-end" class="pp-iconbtn" type="button" aria-label="End game">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
-          </button>
-        </div>
-      </header>
+    <canvas id="game" role="img" aria-label="Cube Ninja dojo: swipe fast through the tossed cubes to slice them, and never touch the black ember cubes marked with an X"></canvas>
 
-      <div id="stage">
-        <canvas id="game" role="img" aria-label="Cube Ninja arena: swipe fast through the tossed cubes to slice them, and never touch the black ember cubes marked with an X"></canvas>
-        <div id="banner" aria-hidden="true"></div>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">Classic</div>
+      <div class="mode-sub" id="hud-mode-sub">Best 0 · Sliced 0 · Wave 1</div>
+      <div id="slow-wrap" aria-hidden="true"><span class="slow-label">Slow-mo</span><div id="slow-track"><div id="slow-bar"></div></div></div>
+    </div>
+
+    <div id="scoreboard" class="hidden">
+      <div class="sb-side left">
+        <div class="sb-name">Score</div>
+        <div class="sb-score" id="stat-score">0</div>
       </div>
-      <p id="hint">Swipe <strong>fast</strong> through cubes — slow drags only nudge them. Slice 3+ in one stroke for a combo. Never slice the black <strong>✕ ember</strong> cubes! Keys: <strong>arrows</strong> move the blade, hold <strong>Space</strong> while moving to cut.</p>
-      <p id="live" class="sr-only" aria-live="polite"></p>
-    </section>
+      <div class="sb-mid"><span>SLICE FAST</span><span>3+ = COMBO</span></div>
+      <div class="sb-side right">
+        <div class="sb-name" id="stat-mode-label">Lives</div>
+        <div class="sb-score" id="stat-mode" aria-label="3 lives left">♥♥♥</div>
+      </div>
+    </div>
+
+    <div id="banner" aria-hidden="true"></div>
+    <p id="hint" class="hidden">Swipe <strong>fast</strong> through cubes — slow drags only nudge them. Never slice the black <strong>✕ ember</strong> cubes! Keys: <strong>arrows</strong> move the blade, hold <strong>Space</strong> while moving to cut.</p>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-end" class="pp-iconbtn hidden" type="button" aria-label="End game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
+      </button>
+    </div>
 
     <section id="start" class="pp-start" aria-labelledby="start-title">
       <div class="pp-start-inner">
         <header class="pp-start-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><g transform="rotate(-14 26 26)"><rect x="15" y="15" width="22" height="22" rx="3" fill="#4cc9c0"/><rect x="21" y="9" width="22" height="22" rx="3" fill="none" stroke="#8b5cf6" stroke-width="2.5"/></g><path d="M6 44L46 8" stroke="#fff4ec" stroke-width="3.5" stroke-linecap="round"/><path d="M10 47L43 14" stroke="#ff5a4e" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#f7ead0"/><rect y="38" width="52" height="14" fill="#c9b078"/><path d="M0 38h52M13 38v14M26 38v14M39 38v14" stroke="#8a6d3b" stroke-width="2"/><circle cx="40" cy="13" r="7" fill="#d93a22"/><g transform="rotate(-14 22 24)"><rect x="12" y="14" width="20" height="20" rx="3" fill="#2fa8a0"/><circle cx="22" cy="24" r="4" fill="#2b2018"/></g><path d="M5 42L47 7" stroke="#fffaf0" stroke-width="3.5" stroke-linecap="round"/><path d="M9 45L44 12" stroke="#d93a22" stroke-width="2" stroke-linecap="round" opacity=".75"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Cube Ninja</h1>
-            <p class="pp-start-lead">Cubes come flying out of the dojo floor. One clean, fast swipe shatters them — a lazy drag only shoves them aside. How long can your blade keep up?</p>
+            <p class="pp-start-lead">Cubes come flying off the tatami. One clean, fast swipe shatters them — a lazy drag only shoves them aside. The red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><g transform="rotate(-16 84 48)"><rect x="62" y="26" width="44" height="44" rx="6" fill="#4cc9c0"/><circle cx="84" cy="48" r="8" fill="#241a52"/></g><g transform="rotate(18 168 42)"><rect x="146" y="20" width="44" height="44" rx="6" fill="#ff8c42"/><path d="M168 30l10 20h-20z" fill="#241a52"/></g><g transform="rotate(-8 246 50)"><rect x="226" y="30" width="40" height="40" rx="6" fill="#23232e" stroke="#ff5a4e" stroke-width="3"/><path d="M236 40l20 20M256 40l-20 20" stroke="#ff5a4e" stroke-width="5" stroke-linecap="round"/></g><path d="M8 82L312 10" stroke="#fff4ec" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="18" r="3" fill="#ffd166"/><circle cx="292" cy="76" r="3" fill="#ffd166"/><circle cx="36" cy="14" r="2.5" fill="#fff4ec"/></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#f7ead0"/><path d="M40 0v90M110 0v90M180 0v90M250 0v90M0 30h320M0 62h320" stroke="#c9a86a" stroke-width="2" opacity=".55"/><rect y="72" width="320" height="18" fill="#c9b078"/><circle cx="282" cy="24" r="17" fill="#d93a22"/><g transform="rotate(-16 84 46)"><rect x="62" y="24" width="44" height="44" rx="6" fill="#2fa8a0"/><circle cx="84" cy="46" r="8" fill="#2b2018"/></g><g transform="rotate(18 168 42)"><rect x="146" y="20" width="44" height="44" rx="6" fill="#f08a2e"/><path d="M168 30l10 20h-20z" fill="#2b2018"/></g><g transform="rotate(-8 238 50)"><rect x="218" y="30" width="40" height="40" rx="6" fill="#23232e" stroke="#d93a22" stroke-width="3"/><path d="M228 40l20 20M248 40l-20 20" stroke="#ff5a4e" stroke-width="5" stroke-linecap="round"/></g><path d="M8 82L312 10" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><path d="M14 86L306 18" stroke="#d93a22" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
             <h2 class="pp-mode-title">Slice, don't shove</h2>
             <p class="pp-mode-text">Fast swipes slice for <strong>10</strong>, slow drags nudge for 2. Three or more in one stroke earns a <strong>combo bonus</strong>. Hollow <strong>tempo prisms</strong> slow time, riveted <strong>iron cubes</strong> need three fast hits, golden cubes are worth 50 — and black <strong>✕ ember cubes</strong> must be left to fall. Every cube also carries a symbol, so colour is never the only clue.</p>
             <div class="pp-seg" role="group" aria-label="Mode">
@@ -69,7 +79,7 @@
     <div id="overlay" class="pp-overlay hidden">
       <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
         <div class="pp-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><g transform="rotate(12 20 30)"><rect x="9" y="19" width="22" height="22" rx="3" fill="#ff8c42"/></g><g transform="rotate(-18 36 22)"><rect x="27" y="13" width="18" height="18" rx="3" fill="#4cc9c0"/></g><path d="M6 46L46 6" stroke="#fff4ec" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="10" fill="#f7ead0"/><rect y="38" width="52" height="14" fill="#c9b078"/><g transform="rotate(12 20 26)"><rect x="9" y="15" width="22" height="22" rx="3" fill="#f08a2e"/></g><g transform="rotate(-18 36 20)"><rect x="27" y="11" width="18" height="18" rx="3" fill="#2fa8a0"/></g><path d="M6 44L46 6" stroke="#fffaf0" stroke-width="3.5" stroke-linecap="round"/><path d="M10 47L43 12" stroke="#d93a22" stroke-width="2" stroke-linecap="round" opacity=".75"/></svg>
           <div id="ov-title" class="pp-eyebrow"></div>
           <h1 id="ov-name" class="pp-title">Cube Ninja</h1>
         </div>
@@ -83,6 +93,5 @@
     </div>
   </main>
   <script src="game.js"></script>
-  <script src="ui/pewplay-estetica.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   "title": "Cube Ninja",
   "description": "Swipe fast to slice the cubes flying out of the dojo floor, chain combos, slow time with tempo prisms and dodge the ember cubes. Free in your browser.",
   "about": "Cube Ninja is a reflex slicing game: colourful cubes are tossed up from the dojo floor and your job is to cut them apart mid-flight. Only a fast, decisive swipe slices for 10 points — a slow drag just nudges a cube aside for 2 — so every stroke has to be committed. Cut three or more cubes in a single stroke and the combo bonus starts stacking up.\n\nThe longer you survive, the stranger the cubes get. Hollow tempo prisms slow time to a crawl (keep holding to slow it further), riveted iron cubes need three fast hits and crack a little more each time, rare golden cubes pay 50, and black ember cubes marked with a red X must never be sliced at all: let them fall and you even earn 5 points for dodging. Every ordinary cube also carries its own symbol — dot, triangle, ring, stripes, diamond or cross — so you never have to rely on colour alone.\n\nPlay Classic with three lives, Zen for an endless session where misses only cost points, or Sprint to chase the biggest score in sixty seconds. Waves speed the tosses up every 25 cubes, and your best score for each mode is saved on this device.",
-  "howToPlay": "Pick Classic, Zen or Sprint and press Start slicing. Swipe with your finger, drag the mouse, or hold Space while moving the blade with the arrow keys. Fast swipes slice; slow drags only nudge. In Classic a cube that falls past you (or an ember cube you slice) costs one of your three lives. In Zen a missed cube costs 25 points and an ember costs 50, but the run never ends. In Sprint you have 60 seconds: misses cost 10 points and slicing an ember cube burns 5 seconds. Slice a tempo prism to slow time, hit iron cubes three times, and let ember cubes fall for a small dodge bonus.",
+  "howToPlay": "Pick Classic, Zen or Sprint and press Start slicing. Swipe with your finger, drag the mouse, or hold Space while moving the blade with the arrow keys. Fast swipes slice; slow drags only nudge. In Classic a cube that falls past you (or an ember cube you slice) costs one of your three lives. In Zen a missed cube costs 25 points and an ember costs 50, but the run never ends. In Sprint you have 60 seconds: misses cost 10 points and slicing an ember cube burns 5 seconds. Slice a tempo prism to slow time, hit iron cubes three times, and let ember cubes fall for a small dodge bonus. The score and your lives (or the Sprint clock) sit in the big board at the top centre, the mode panel is top-left, and the red button top-right toggles fullscreen.",
   "controls": [
     {
       "input": "Swipe / Drag fast",
@@ -28,6 +28,10 @@
     {
       "input": "M",
       "action": "Mute or unmute"
+    },
+    {
+      "input": "Red button top-right",
+      "action": "Fullscreen on/off"
     }
   ],
   "tips": [
@@ -56,7 +60,7 @@
     },
     {
       "question": "Does it work on phones and tablets?",
-      "answer": "Yes. Swipe with your finger; the arena scales to portrait and landscape screens, the game pauses automatically if you switch apps, and your best score for each mode is saved on the device."
+      "answer": "Yes. Swipe with your finger; the dojo fills portrait and landscape screens with no bars, the red button top-right is fullscreen, the game pauses automatically if you switch apps, and your best score for each mode is saved on the device."
     }
   ],
   "category": "Arcade",
